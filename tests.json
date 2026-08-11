@@ -1,0 +1,53 @@
+{
+  "updated": "2026-07-08",
+  "branch": "claude/lucid-meitner-gcwpoe",
+  "gates": {
+    "typecheck": {
+      "command": "pnpm typecheck",
+      "scope": "all workspaces",
+      "lastStatus": "pass",
+      "lastExit": 0
+    },
+    "tests_all": {
+      "command": "pnpm -r run test",
+      "lastStatus": "pass",
+      "passed": 698,
+      "skipped": 50,
+      "breakdown": {
+        "packages/company-config": "49 pass / 6 skip",
+        "packages/gst": "117 pass",
+        "packages/ui": "55 pass",
+        "apps/web": "477 pass / 44 skip"
+      },
+      "skippedReason": "web invoice-parser suites gated on gitignored PDF fixtures (docs/PDFS/*.pdf) not present"
+    },
+    "migration_drift": {
+      "command": "node scripts/check-migration-drift.mjs",
+      "lastStatus": "pass",
+      "lastExit": 0
+    },
+    "build": {
+      "command": "pnpm --filter web build",
+      "lastStatus": "pass",
+      "lastExit": 0,
+      "requiresEnv": true,
+      "note": "exit 0 both with config/company.json present (58/58 static pages clean) and absent (getCompanyBrand graceful fallback). Fixed from prior ENOENT crash in generateMetadata."
+    },
+    "lint": {
+      "command": "pnpm lint",
+      "tool": "biome check .",
+      "ciMode": "advisory (continue-on-error)",
+      "lastStatus": "improved",
+      "errorsBaseline": 398,
+      "errorsNow": 84,
+      "warningsNow": 1,
+      "residual": "noNonNullAssertion 54 (intentional), noArrayIndexKey 18 (verified-safe static/PDF), useSemanticElements 5, noLabelWithoutControl 4, useLiteralKeys 2 (1 strict-index false-positive), useKeyWithClickEvents 1, noExplicitAny 1 (warn). See PRODUCTION_READINESS.md."
+    },
+    "e2e": {
+      "command": "pnpm --filter web test:e2e",
+      "runner": "playwright",
+      "lastStatus": "not-run",
+      "note": "public-page specs; requires browser + dev server boot; not exercised this pass"
+    }
+  }
+}

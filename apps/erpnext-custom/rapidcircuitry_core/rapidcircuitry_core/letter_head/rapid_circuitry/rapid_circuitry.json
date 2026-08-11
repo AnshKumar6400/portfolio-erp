@@ -1,0 +1,12 @@
+{
+  "creation": "2026-05-09 00:00:00.000000",
+  "doctype": "Letter Head",
+  "footer": "<div style=\"font-family:Inter,system-ui,sans-serif;font-size:9px;color:#888;border-top:1px solid #ddd;padding:6px 0 0 0;text-align:center;\">This is a computer-generated document and does not require a physical signature. &nbsp;|&nbsp; RAPID CIRCUITRY &mdash; Caropet Technologies Private Limited</div>",
+  "content": "<div style=\"font-family:Inter,system-ui,sans-serif;padding:0 0 8px 0;border-bottom:2px solid #10B981;\"><table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td style=\"vertical-align:middle;\"><div style=\"color:#10B981;font-size:22px;font-weight:700;letter-spacing:2px;text-transform:uppercase;\">RAPID CIRCUITRY</div><div style=\"color:#1A1A1A;font-size:11px;margin-top:2px;\">Caropet Technologies Private Limited</div><div style=\"color:#555;font-size:10px;margin-top:4px;line-height:1.5;\">6-3-628/7/1, Anand Nagar Colony, Hyderabad, Telangana 500004<br>GSTIN: 36AAJCC4328F1ZR &nbsp;|&nbsp; CIN: U74999TG2021PTC150690<br>Ph: +91-6301406645 &nbsp;|&nbsp; accounts@rapidcircuitry.com &nbsp;|&nbsp; www.rapidcircuitry.com</div></td></tr></table></div>",
+  "is_default": 1,
+  "letter_head_name": "Rapid Circuitry",
+  "modified": "2026-05-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "name": "Rapid Circuitry",
+  "owner": "Administrator"
+}

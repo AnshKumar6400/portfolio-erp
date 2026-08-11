@@ -1,0 +1,204 @@
+/*
+ * rapidcircuitry.css
+ * Global Desk styling + print format base styles for RAPID CIRCUITRY.
+ *
+ * Loaded on every Frappe Desk page via hooks.py -> app_include_css.
+ * Print-specific rules are scoped to @media print and .print-format.
+ */
+
+/* -------------------------------------------------------------------------
+ * Brand colour tokens
+ * ---------------------------------------------------------------------- */
+:root {
+  --rc-red:        #10B981;
+  --rc-dark:       #1A1A1A;
+  --rc-grey:       #555555;
+  --rc-light-grey: #F5F5F5;
+  --rc-border:     #DDDDDD;
+  --rc-font:       "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* -------------------------------------------------------------------------
+ * Print format base
+ * ---------------------------------------------------------------------- */
+.print-format {
+  font-family: var(--rc-font);
+  font-size: 11pt;
+  color: var(--rc-dark);
+  line-height: 1.5;
+}
+
+.print-format .letter-head {
+  border-bottom: 2px solid var(--rc-red);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.print-format .wordmark {
+  color: var(--rc-red);
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.print-format .subtitle {
+  color: var(--rc-dark);
+  font-size: 9pt;
+  margin-top: 2px;
+}
+
+.print-format .address-block {
+  color: var(--rc-grey);
+  font-size: 8.5pt;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+/* Document type ribbon */
+.print-format .doc-type-ribbon {
+  background-color: var(--rc-red);
+  color: #FFFFFF;
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  margin: 12px 0;
+  display: inline-block;
+}
+
+/* Party block */
+.print-format .party-block {
+  border: 1px solid var(--rc-border);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: var(--rc-light-grey);
+}
+
+.print-format .party-block .party-label {
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--rc-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.print-format .party-block .party-name {
+  font-size: 11pt;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Line items table */
+.print-format table.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 9.5pt;
+}
+
+.print-format table.items-table th {
+  background-color: var(--rc-dark);
+  color: #FFFFFF;
+  padding: 5px 8px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.print-format table.items-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--rc-border);
+  vertical-align: top;
+}
+
+.print-format table.items-table tr:nth-child(even) td {
+  background-color: var(--rc-light-grey);
+}
+
+.print-format table.items-table .amount-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Totals block */
+.print-format .totals-table td {
+  padding: 3px 8px;
+  font-size: 9.5pt;
+}
+
+.print-format .totals-table .grand-total td {
+  font-size: 11pt;
+  font-weight: 700;
+  border-top: 2px solid var(--rc-dark);
+  border-bottom: 2px solid var(--rc-dark);
+}
+
+/* Amount in words */
+.print-format .amount-in-words {
+  font-style: italic;
+  font-size: 9pt;
+  color: var(--rc-grey);
+  margin-top: 4px;
+}
+
+/* Bank details */
+.print-format .bank-details {
+  border: 1px solid var(--rc-border);
+  padding: 8px 12px;
+  margin-top: 12px;
+  font-size: 8.5pt;
+}
+
+.print-format .bank-details .bank-label {
+  font-weight: 600;
+  color: var(--rc-grey);
+  text-transform: uppercase;
+  font-size: 7.5pt;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+/* Footer */
+.print-format .print-footer {
+  border-top: 1px solid var(--rc-border);
+  padding-top: 6px;
+  margin-top: 16px;
+  font-size: 7.5pt;
+  color: #888888;
+  text-align: center;
+}
+
+/* IRN block */
+.print-format .irn-block {
+  margin-top: 12px;
+  font-size: 7.5pt;
+  color: var(--rc-grey);
+}
+
+.print-format .irn-block .irn-label {
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------
+ * Print media overrides
+ * ---------------------------------------------------------------------- */
+@media print {
+  .print-format { font-size: 10pt; }
+
+  .print-format table.items-table th,
+  .print-format .doc-type-ribbon {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .navbar,
+  .sidebar,
+  .page-head,
+  .form-footer,
+  .form-sidebar,
+  .btn-group,
+  .footer {
+    display: none !important;
+  }
+}

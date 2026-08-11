@@ -1,0 +1,7 @@
+# Caropet brand assets land here in week 1.
+# Source files live at:
+#   ~/Documents/Design-Assets/RAPID_CIRCUITRY-removebg-preview.png  (primary)
+#   ~/Documents/Design-Assets/RAPID CIRCUITRY.png                   (fallback)
+# Build pipeline copies them to:
+#   /public/branding/logo.png
+#   /public/branding/logo-fallback.png

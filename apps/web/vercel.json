@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "functions": {
+    "src/app/api/auth/[...nextauth]/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/webhooks/frappe/route.ts": {
+      "maxDuration": 60,
+      "memory": 1024
+    },
+    "src/app/api/webhooks/push-subscribe/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/health/route.ts": {
+      "maxDuration": 10
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/irn-retry",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/tasks-digest",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

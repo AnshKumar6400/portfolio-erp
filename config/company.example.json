@@ -1,0 +1,139 @@
+{
+  "_comment": "REDACTED PLACEHOLDER. Copy to config/company.json and replace every value with your real entity data before running the app for real. All values below are synthetic but format-valid (GSTIN/PAN/IFSC patterns pass validation). config/company.json is gitignored and must never be committed. On Vercel, set COMPANY_CONFIG_JSON to the full JSON instead of shipping a file.",
+  "legalEntity": {
+    "name": "Your Company Private Limited",
+    "tradeName": "YOUR COMPANY",
+    "type": "Private Limited Company",
+    "cin": "U00000TG2021PTC000000",
+    "incorporationState": "Telangana",
+    "incorporationYear": 2021,
+    "pan": "AAAAA0000A"
+  },
+  "registeredAddress": {
+    "line1": "1-2-3, Example Street",
+    "line2": "Example Area",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "stateCode": "36",
+    "country": "India",
+    "pincode": "500001"
+  },
+  "gst": {
+    "gstin": "36AAAAA0000A1Z5",
+    "registrationState": "Telangana",
+    "stateCode": "36",
+    "registrationType": "Regular",
+    "compositionScheme": false,
+    "lutRequired": false,
+    "lutArn": null,
+    "lutValidFrom": null,
+    "lutValidTo": null,
+    "eInvoiceApplicable": null,
+    "irpProvider": "NIC",
+    "ewayBillEnabled": false,
+    "tdsApplicable": false
+  },
+  "contact": {
+    "phone": "+91-9000000000",
+    "primaryEmail": "accounts@example.com",
+    "ceoEmail": "ceo@example.com",
+    "website": "https://example.com"
+  },
+  "banking": {
+    "primary": {
+      "accountName": "Your Company Private Limited",
+      "bankName": "Example Bank",
+      "accountNumber": "0000000000000",
+      "ifsc": "EXMP0000000",
+      "accountType": "Current",
+      "branch": "Example Branch",
+      "swift": null
+    }
+  },
+  "branding": {
+    "logoFile": "/branding/logo.png",
+    "logoFileFallback": "/branding/logo-fallback.png",
+    "wordmarkText": "YOUR COMPANY",
+    "subtitleText": "Your Company Private Limited",
+    "primaryColor": "#10B981",
+    "secondaryColor": "#111111",
+    "fontFamily": "Inter, system-ui, sans-serif"
+  },
+  "fiscalPolicy": {
+    "fyStart": "04-01",
+    "fyEnd": "03-31",
+    "currentFy": "2026-27",
+    "currency": "INR",
+    "currencySymbol": "₹",
+    "amountInWords": "indian",
+    "decimalPlaces": 2,
+    "exportCurrencies": ["USD"],
+    "fxRateSource": "rbi_reference"
+  },
+  "documentSeries": {
+    "taxInvoice": { "prefix": "INV", "current": "INV/2026-27/", "nextSeq": 1, "padding": 4 },
+    "proformaInvoice": { "prefix": "PI", "current": "PI/2026-27/", "nextSeq": 1, "padding": 4 },
+    "quotation": { "prefix": "QT", "current": "QT/2026-27/", "nextSeq": 1, "padding": 4 },
+    "purchaseOrder": { "prefix": "PO", "current": "PO/2026-27/", "nextSeq": 1, "padding": 4 },
+    "deliveryChallan": { "prefix": "DC", "current": "DC/2026-27/", "nextSeq": 1, "padding": 4 },
+    "creditNote": { "prefix": "CN", "current": "CN/2026-27/", "nextSeq": 1, "padding": 4 },
+    "debitNote": { "prefix": "DN", "current": "DN/2026-27/", "nextSeq": 1, "padding": 4 },
+    "receipt": { "prefix": "RCT", "current": "RCT/2026-27/", "nextSeq": 1, "padding": 4 },
+    "exportInvoice": { "prefix": "EX", "current": "EX/2026-27/", "nextSeq": 1, "padding": 4 }
+  },
+  "defaults": {
+    "sacCode": "998314",
+    "hsnCodes": {
+      "pcbBareBoard": "85340000",
+      "pcbAssembly": "85371000",
+      "electronicComponents": "85423900",
+      "itServices": "998314",
+      "manufacturingSupport": "998739"
+    },
+    "gstRates": { "services": 18, "goods": 18, "exportZeroRated": 0 },
+    "paymentTermsDays": 30,
+    "proformaValidityDays": 15,
+    "quotationValidityDays": 30
+  },
+  "businessUnits": [
+    {
+      "code": "DESIGN",
+      "name": "PCB Design",
+      "type": "service",
+      "revenueRecognition": "milestone",
+      "primarySac": "998314"
+    },
+    {
+      "code": "MFG",
+      "name": "PCB Manufacturing",
+      "type": "manufacturing",
+      "revenueRecognition": "on_dispatch",
+      "primaryHsn": "85340000"
+    }
+  ],
+  "compliance": {
+    "booksRetentionYears": 8,
+    "tdsRates": {
+      "194C_individual_huf": 1,
+      "194C_others": 2,
+      "194J_professional": 10,
+      "194J_technical_services": 2,
+      "194Q_purchase_of_goods": 0.1
+    },
+    "ewayBill": { "interStateThreshold": 50000 },
+    "gstReturns": [
+      { "return": "GSTR-1", "frequency": "monthly", "due": "11th of next month" },
+      { "return": "GSTR-3B", "frequency": "monthly", "due": "20th of next month" }
+    ],
+    "tdsReturns": [
+      { "return": "Form 26Q", "scope": "Non-salary domestic TDS", "frequency": "quarterly" }
+    ]
+  },
+  "operationalDefaults": {
+    "footerText": "This is a computer-generated document.",
+    "computerGeneratedNotice": true,
+    "showBankDetailsOnInvoice": true,
+    "showQrCodeForUpi": false,
+    "qrType": "upi_payment"
+  }
+}

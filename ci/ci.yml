@@ -1,0 +1,72 @@
+name: CI
+
+# Runs the gates that are currently green across the monorepo so regressions
+# are caught on the PR instead of in Vercel (which only builds) or in prod.
+#
+#   - typecheck (tsc, all packages)  — blocking
+#   - unit tests (vitest, all packages) — blocking
+#   - biome lint on the PR's newly-added files — advisory (continue-on-error)
+#
+# Note: a full-repo `biome check .` currently reports ~314 pre-existing issues,
+# so lint runs in advisory mode (scoped to newly-added files) for now — enough
+# to keep new code clean without drowning in the existing backlog. Once that
+# backlog is cleaned up (see issue #38) flip the lint step to blocking and
+# point it at the whole repo.
+
+on: 
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: typecheck · test · lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so the changed-files diff against the PR base resolves.
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.8.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Lint newly-added files (advisory)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          BASE='${{ github.event.pull_request.base.sha }}'
+          HEAD='${{ github.event.pull_request.head.sha }}'
+          FILES=$(git diff --name-only --diff-filter=A "$BASE" "$HEAD" \
+            -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.json' '*.css')
+          if [ -z "$FILES" ]; then
+            echo "No newly-added lintable files."
+            exit 0
+          fi
+          echo "Linting newly-added files:"
+          echo "$FILES"
+          echo "$FILES" | xargs -r pnpm exec biome check

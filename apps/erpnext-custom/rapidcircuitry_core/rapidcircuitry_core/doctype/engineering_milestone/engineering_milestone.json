@@ -1,0 +1,120 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "naming_series:",
+  "creation": "2026-05-09 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "milestone_name",
+    "project_plus",
+    "due_date",
+    "billing_amount",
+    "status",
+    "column_break_1",
+    "completed_at",
+    "invoice_link"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "MS-.####",
+      "reqd": 1,
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "milestone_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Milestone Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "project_plus",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Project",
+      "options": "Project Plus",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "due_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Due Date"
+    },
+    {
+      "fieldname": "billing_amount",
+      "fieldtype": "Currency",
+      "label": "Billing Amount (INR)",
+      "description": "Amount to invoice when this milestone is completed"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "\nPENDING\nIN_PROGRESS\nCOMPLETED\nCANCELLED",
+      "default": "PENDING",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "completed_at",
+      "fieldtype": "Datetime",
+      "label": "Completed At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "invoice_link",
+      "fieldtype": "Link",
+      "label": "Invoice",
+      "options": "Sales Invoice",
+      "description": "Sales Invoice generated for this milestone"
+    }
+  ],
+  "icon": "fa fa-flag-checkered",
+  "index_web_pages_for_search": 0,
+  "is_submittable": 0,
+  "links": [],
+  "modified": "2026-05-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Rapid Circuitry Core",
+  "name": "Engineering Milestone",
+  "naming_rule": "By \"Naming Series\" field",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Projects User",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

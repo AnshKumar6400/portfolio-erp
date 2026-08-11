@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "rapidcircuitry_core"
+version = "0.1.0"
+description = "PCB-specific DocTypes and print formats for Caropet / RAPID CIRCUITRY on ERPNext v15"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Caropet Technologies Private Limited", email = "accounts@rapidcircuitry.com" },
+]
+
+[project.urls]
+Homepage = "https://www.rapidcircuitry.com"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

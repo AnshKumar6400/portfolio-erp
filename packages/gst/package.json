@@ -1,0 +1,102 @@
+{
+  "name": "@rapidcircuitry/gst",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Indian GST utilities — GSTIN validation, place-of-supply, HSN/SAC catalog, tax computation, e-invoice payloads, TDS, MSME, amount-in-words.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./gstin": {
+      "types": "./dist/gstin/index.d.ts",
+      "import": "./dist/gstin/index.js",
+      "require": "./dist/gstin/index.cjs"
+    },
+    "./state": {
+      "types": "./dist/state/index.d.ts",
+      "import": "./dist/state/index.js",
+      "require": "./dist/state/index.cjs"
+    },
+    "./pos": {
+      "types": "./dist/pos/index.d.ts",
+      "import": "./dist/pos/index.js",
+      "require": "./dist/pos/index.cjs"
+    },
+    "./hsn-sac": {
+      "types": "./dist/hsn-sac/index.d.ts",
+      "import": "./dist/hsn-sac/index.js",
+      "require": "./dist/hsn-sac/index.cjs"
+    },
+    "./tax-calc": {
+      "types": "./dist/tax-calc/index.d.ts",
+      "import": "./dist/tax-calc/index.js",
+      "require": "./dist/tax-calc/index.cjs"
+    },
+    "./invoice-numbering": {
+      "types": "./dist/invoice-numbering/index.d.ts",
+      "import": "./dist/invoice-numbering/index.js",
+      "require": "./dist/invoice-numbering/index.cjs"
+    },
+    "./e-invoice": {
+      "types": "./dist/e-invoice/index.d.ts",
+      "import": "./dist/e-invoice/index.js",
+      "require": "./dist/e-invoice/index.cjs"
+    },
+    "./e-way": {
+      "types": "./dist/e-way/index.d.ts",
+      "import": "./dist/e-way/index.js",
+      "require": "./dist/e-way/index.cjs"
+    },
+    "./tds": {
+      "types": "./dist/tds/index.d.ts",
+      "import": "./dist/tds/index.js",
+      "require": "./dist/tds/index.cjs"
+    },
+    "./msme": {
+      "types": "./dist/msme/index.d.ts",
+      "import": "./dist/msme/index.js",
+      "require": "./dist/msme/index.cjs"
+    },
+    "./amount-in-words": {
+      "types": "./dist/amount-in-words/index.d.ts",
+      "import": "./dist/amount-in-words/index.js",
+      "require": "./dist/amount-in-words/index.cjs"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js",
+      "require": "./dist/types/index.cjs"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "require": "./dist/utils/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist coverage .tsbuildinfo"
+  },
+  "dependencies": {
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@vitest/coverage-v8": "2.1.8",
+    "tsup": "8.3.5",
+    "typescript": "5.7.3",
+    "vitest": "2.1.8"
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "doctype": "Property Setter",
+    "name": "Sales Invoice-naming_series-options",
+    "module": "Rapid Circuitry Core",
+    "doc_type": "Sales Invoice",
+    "field_name": "naming_series",
+    "property": "options",
+    "value": "RC/2026-27/.####\nEX/2026-27/.####\nCN/2026-27/.####\nDN/2026-27/.####",
+    "property_type": "Text"
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Sales Invoice-naming_series-default",
+    "module": "Rapid Circuitry Core",
+    "doc_type": "Sales Invoice",
+    "field_name": "naming_series",
+    "property": "default",
+    "value": "RC/2026-27/.####",
+    "property_type": "Text"
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Quotation-naming_series-options",
+    "module": "Rapid Circuitry Core",
+    "doc_type": "Quotation",
+    "field_name": "naming_series",
+    "property": "options",
+    "value": "QT/2026-27/.####",
+    "property_type": "Text"
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Purchase Order-naming_series-options",
+    "module": "Rapid Circuitry Core",
+    "doc_type": "Purchase Order",
+    "field_name": "naming_series",
+    "property": "options",
+    "value": "PO/2026-27/.####",
+    "property_type": "Text"
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Delivery Note-naming_series-options",
+    "module": "Rapid Circuitry Core",
+    "doc_type": "Delivery Note",
+    "field_name": "naming_series",
+    "property": "options",
+    "value": "DC/2026-27/.####",
+    "property_type": "Text"
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Payment Entry-naming_series-options",
+    "module": "Rapid Circuitry Core",
+    "doc_type": "Payment Entry",
+    "field_name": "naming_series",
+    "property": "options",
+    "value": "RCT/2026-27/.####",
+    "property_type": "Text"
+  },
+  {
+    "doctype": "Property Setter",
+    "name": "Sales Order-naming_series-options",
+    "module": "Rapid Circuitry Core",
+    "doc_type": "Sales Order",
+    "field_name": "naming_series",
+    "property": "options",
+    "value": "PI/2026-27/.####",
+    "property_type": "Text"
+  }
+]

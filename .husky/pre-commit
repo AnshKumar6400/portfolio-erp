@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# Husky pre-commit hook
+# Runs lint and typecheck across all workspace packages before every commit.
+# To skip in an emergency: git commit --no-verify (document reason in PR)
+
+. "$(dirname -- "$0")/_/husky.sh"
+
+pnpm lint && pnpm typecheck

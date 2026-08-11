@@ -1,0 +1,7 @@
+# Caropet/RAPID CIRCUITRY accounting SaaS — internal product, not for public indexing.
+User-agent: *
+Disallow: /
+
+# Allow PWA manifest and service worker for installability checks.
+Allow: /manifest.json
+Allow: /sw.js

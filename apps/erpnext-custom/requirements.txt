@@ -1,0 +1,2 @@
+# Runtime dependencies resolved by bench / pip at install time.
+# frappe, erpnext, and india_compliance are installed separately via bench get-app.

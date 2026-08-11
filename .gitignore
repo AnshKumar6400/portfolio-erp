@@ -1,0 +1,105 @@
+# =============================================================================
+# SECURITY — REAL ENTITY DATA
+# =============================================================================
+# /config/company.json contains real Caropet Technologies Private Limited data:
+# GSTIN, PAN, bank account numbers, IRP credentials, and registered address.
+# It MUST NOT be committed. Use /config/company.example.json (redacted) instead.
+# A sibling agent will create company.example.json with placeholder values.  
+config/company.json
+
+# =============================================================================
+# Node / pnpm
+# =============================================================================
+node_modules
+.pnpm-store
+.pnpm-debug.log
+
+# =============================================================================
+# Next.js (apps/web)
+# =============================================================================
+.next
+.vercel
+next-env.d.ts
+
+# =============================================================================
+# Build outputs
+# =============================================================================
+dist
+build
+out
+*.tsbuildinfo
+
+# =============================================================================
+# Environment files (NEVER commit real secrets)
+# =============================================================================
+.env
+.env.local
+.env.*.local
+# .env.example is intentionally committed — it contains only stub keys
+
+# Local MCP server config — contains netcup SSH host/Postgres credentials
+.mcp.json
+
+# =============================================================================
+# OS / Editor
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+.idea
+# Allow .vscode/extensions.json for team extension recommendations
+.vscode/*
+!.vscode/extensions.json
+
+# =============================================================================
+# Python (apps/pdf-svc, apps/erpnext-custom)
+# =============================================================================
+__pycache__
+*.py[cod]
+*.pyo
+.venv
+venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+*.egg
+dist-info
+.eggs
+pip-wheel-metadata
+
+# =============================================================================
+# Test & coverage
+# =============================================================================
+coverage
+lcov.info
+.nyc_output
+playwright-report
+test-results
+.vitest-cache
+
+# =============================================================================
+# Misc
+# =============================================================================
+*.log
+*.lock.bak
+.turbo
+
+# =============================================================================
+# AI tooling (local session data — never commit)
+# =============================================================================
+.claude-flow/
+.omc/
+.claude/
+
+# =============================================================================
+# Runtime uploads (user files, invoices, attachments — never commit)
+# =============================================================================
+uploads/
+
+# =============================================================================
+# Binary PDFs in docs (large test files — use git-lfs or keep local)
+# =============================================================================
+docs/PDFS/
+docs/adrs/*.pdf

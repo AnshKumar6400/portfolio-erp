@@ -1,0 +1,2 @@
+# Playwright E2E tests live here. Wire pnpm test:e2e once the
+# Playwright config + first happy-path scenario lands (week 9-10).

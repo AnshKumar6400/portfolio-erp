@@ -1,0 +1,163 @@
+{%- set co = get_company_defaults() -%}
+{%- set is_export = (doc.currency != "INR") -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+body { font-family: Inter, system-ui, sans-serif; font-size: 10.5pt; color: #1A1A1A; margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+.red  { color: #10B981; }
+.grey { color: #555; }
+.sm   { font-size: 8.5pt; }
+.bold { font-weight: 700; }
+.right{ text-align: right; }
+th { background:#1A1A1A; color:#fff; padding:5px 8px; text-align:left; font-size:9pt; }
+td { padding:4px 8px; border-bottom:1px solid #ddd; vertical-align:top; font-size:9.5pt; }
+tr.even td { background:#f9f9f9; }
+.divider { border-top:2px solid #10B981; margin:8px 0; }
+.footer { border-top:1px solid #ddd; padding-top:6px; margin-top:16px; font-size:7.5pt; color:#888; text-align:center; }
+</style>
+</head>
+<body>
+
+{# HEADER #}
+<table>
+<tr>
+  <td style="width:70%;vertical-align:top;padding:0;">
+    <div class="bold red" style="font-size:20pt;letter-spacing:2px;">RAPID CIRCUITRY</div>
+    <div style="font-size:10pt;">Caropet Technologies Private Limited</div>
+    <div class="grey sm" style="line-height:1.6;margin-top:4px;">
+      {{ co.address_line1 }}, {{ co.city }}, {{ co.state }} {{ co.pincode }}<br>
+      GSTIN: {{ co.gstin }} | CIN: U74999TG2021PTC150690<br>
+      Ph: {{ co.phone }} | {{ co.email }} | {{ co.website }}
+    </div>
+  </td>
+  <td style="width:30%;text-align:right;vertical-align:top;padding:0;">
+    <div class="bold" style="font-size:12pt;background:#10B981;color:#fff;padding:4px 10px;display:inline-block;">
+      {%- if is_export %}EXPORT INVOICE{%- else %}TAX INVOICE{%- endif %}
+    </div>
+    <div class="sm grey" style="margin-top:8px;">
+      Invoice No: <span class="bold">{{ doc.name }}</span><br>
+      Date: {{ frappe.format(doc.posting_date, "Date") }}<br>
+      Due Date: {{ frappe.format(doc.due_date, "Date") if doc.due_date else "&mdash;" }}<br>
+      {%- if doc.rc_irn %}
+      IRN: <span style="font-size:7pt;word-break:break-all;">{{ doc.rc_irn }}</span>
+      {%- endif %}
+    </div>
+  </td>
+</tr>
+</table>
+
+<div class="divider"></div>
+
+{# PARTY BLOCK #}
+<table style="margin-top:12px;">
+<tr>
+  <td style="width:50%;border:1px solid #ddd;padding:8px;background:#f5f5f5;vertical-align:top;">
+    <div class="sm grey bold" style="text-transform:uppercase;letter-spacing:.5px;">Bill To</div>
+    <div class="bold" style="margin-top:4px;">{{ doc.customer }}</div>
+    <div class="sm grey" style="line-height:1.6;margin-top:4px;">
+      {%- if doc.customer_address %}
+        {%- set addr = frappe.get_doc("Address", doc.customer_address) %}
+        {{ addr.address_line1 or "" }}{%- if addr.address_line2 %}, {{ addr.address_line2 }}{%- endif %}<br>
+        {{ addr.city or "" }}, {{ addr.state or "" }} {{ addr.pincode or "" }}<br>
+        {{ addr.country or "" }}
+      {%- endif %}
+      {%- set cgstin = frappe.db.get_value("Customer", doc.customer, "gstin") %}
+      {%- if cgstin %}<br>GSTIN: {{ cgstin }}{%- endif %}
+    </div>
+  </td>
+  <td style="width:50%;border:1px solid #ddd;padding:8px;background:#f5f5f5;vertical-align:top;">
+    <div class="sm grey bold" style="text-transform:uppercase;letter-spacing:.5px;">Ship To</div>
+    <div class="bold" style="margin-top:4px;">{{ doc.customer }}</div>
+    <div class="sm grey" style="line-height:1.6;margin-top:4px;">
+      {%- if doc.shipping_address_name %}
+        {%- set ship = frappe.get_doc("Address", doc.shipping_address_name) %}
+        {{ ship.address_line1 or "" }}<br>
+        {{ ship.city or "" }}, {{ ship.state or "" }} {{ ship.pincode or "" }}
+      {%- else %}Same as billing address{%- endif %}
+    </div>
+  </td>
+</tr>
+</table>
+
+{# LINE ITEMS #}
+<table style="margin-top:12px;">
+<thead>
+<tr>
+  <th style="width:4%">#</th>
+  <th style="width:36%">Description</th>
+  <th style="width:8%">HSN/SAC</th>
+  <th style="width:7%">Qty</th>
+  <th style="width:10%" class="right">Rate</th>
+  <th style="width:8%" class="right">Disc%</th>
+  <th style="width:12%" class="right">Amount</th>
+  <th style="width:7%">GST%</th>
+</tr>
+</thead>
+<tbody>
+{%- for item in doc.items %}
+<tr class="{{ 'even' if loop.index is even else '' }}">
+  <td>{{ loop.index }}</td>
+  <td>{{ item.item_name }}
+    {%- if item.description and item.description != item.item_name %}
+    <br><span class="sm grey">{{ item.description }}</span>
+    {%- endif %}
+  </td>
+  <td>{{ item.gst_hsn_code or "998314" }}</td>
+  <td>{{ item.qty }}</td>
+  <td class="right">{{ frappe.format(item.rate, "Currency") }}</td>
+  <td class="right">{{ item.discount_percentage or 0 }}%</td>
+  <td class="right">{{ frappe.format(item.amount, "Currency") }}</td>
+  <td>{{ item.tax_rate or 18 }}%</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+
+{# TOTALS #}
+<table style="width:50%;margin-left:50%;margin-top:8px;">
+<tr><td>Subtotal</td><td class="right">{{ frappe.format(doc.net_total, "Currency") }}</td></tr>
+{%- for tax in doc.taxes %}
+<tr><td>{{ tax.description }}</td><td class="right">{{ frappe.format(tax.tax_amount, "Currency") }}</td></tr>
+{%- endfor %}
+{%- if doc.discount_amount %}
+<tr><td>Discount</td><td class="right">- {{ frappe.format(doc.discount_amount, "Currency") }}</td></tr>
+{%- endif %}
+<tr class="bold" style="border-top:2px solid #1A1A1A;border-bottom:2px solid #1A1A1A;">
+  <td class="bold">Grand Total</td>
+  <td class="right bold" style="font-size:11pt;">{{ frappe.format(doc.grand_total, "Currency") }}</td>
+</tr>
+</table>
+
+<div class="sm grey" style="margin-top:6px;font-style:italic;">
+  Amount in Words: <strong>{{ amount_in_words(doc.grand_total, doc.currency) }}</strong>
+</div>
+
+{# BANK DETAILS #}
+{%- if not is_export %}
+<div style="border:1px solid #ddd;padding:8px 12px;margin-top:12px;">
+  <div class="sm bold grey" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Bank Details</div>
+  <div class="sm">
+    {{ co.bank_name }} | A/c: {{ co.account_number }} | IFSC: {{ co.ifsc }}
+  </div>
+</div>
+{%- endif %}
+
+{# IRN QR #}
+{%- if doc.rc_irn_qr %}
+<div style="margin-top:12px;" class="sm grey">
+  <strong>IRN QR Code</strong><br>
+  <img src="{{ doc.rc_irn_qr }}" style="width:100px;height:100px;margin-top:4px;">
+</div>
+{%- endif %}
+
+{# FOOTER #}
+<div class="footer">
+  {{ co.footer_text }}<br>
+  RAPID CIRCUITRY &mdash; Caropet Technologies Private Limited
+</div>
+
+</body>
+</html>

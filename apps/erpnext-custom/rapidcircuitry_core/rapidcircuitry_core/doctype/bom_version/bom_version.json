@@ -1,0 +1,141 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "naming_series:",
+  "creation": "2026-05-09 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "project_plus",
+    "kind",
+    "revision",
+    "status",
+    "column_break_1",
+    "parent_version",
+    "released_on",
+    "released_by",
+    "section_break_lines",
+    "lines"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "BOM-.####",
+      "reqd": 1,
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "project_plus",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Project",
+      "options": "Project Plus",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "kind",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "BOM Kind",
+      "options": "\nEBOM\nMBOM",
+      "reqd": 1
+    },
+    {
+      "fieldname": "revision",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Revision",
+      "reqd": 1,
+      "description": "e.g. A, B, C or semantic version 1.0.0"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "\nDRAFT\nRELEASED\nSUPERSEDED",
+      "default": "DRAFT",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "parent_version",
+      "fieldtype": "Link",
+      "label": "Parent Version",
+      "options": "BOM Version",
+      "description": "The BOM Version this one was forked from (for diff tracking)"
+    },
+    {
+      "fieldname": "released_on",
+      "fieldtype": "Datetime",
+      "label": "Released On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "released_by",
+      "fieldtype": "Link",
+      "label": "Released By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_break_lines",
+      "fieldtype": "Section Break",
+      "label": "BOM Lines"
+    },
+    {
+      "fieldname": "lines",
+      "fieldtype": "Table",
+      "label": "Lines",
+      "options": "BOM Line"
+    }
+  ],
+  "icon": "fa fa-list-alt",
+  "index_web_pages_for_search": 0,
+  "is_submittable": 1,
+  "links": [],
+  "modified": "2026-05-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Rapid Circuitry Core",
+  "name": "BOM Version",
+  "naming_rule": "By \"Naming Series\" field",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Projects User",
+      "submit": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

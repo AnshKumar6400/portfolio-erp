@@ -1,0 +1,175 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "naming_series:",
+  "creation": "2026-05-09 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "project_code",
+    "customer",
+    "project_type",
+    "billing_mode",
+    "currency",
+    "status",
+    "owner_user",
+    "column_break_1",
+    "start_date",
+    "expected_end_date",
+    "fixed_fee_amount",
+    "hourly_rate",
+    "target_margin_pct",
+    "section_break_description",
+    "description"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "PRJ-.####",
+      "reqd": 1,
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "project_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Project Code",
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Customer",
+      "options": "Customer",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "project_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Project Type",
+      "options": "\nDESIGN\nEMS\nCONSULTING",
+      "reqd": 1
+    },
+    {
+      "fieldname": "billing_mode",
+      "fieldtype": "Select",
+      "label": "Billing Mode",
+      "options": "\nFIXED_FEE\nTIME_AND_MATERIALS\nMILESTONE",
+      "reqd": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "label": "Currency",
+      "options": "Currency",
+      "default": "INR"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "\nDRAFT\nACTIVE\nON_HOLD\nCOMPLETED\nCANCELLED",
+      "default": "DRAFT",
+      "reqd": 1
+    },
+    {
+      "fieldname": "owner_user",
+      "fieldtype": "Link",
+      "label": "Owner (User)",
+      "options": "User"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "start_date",
+      "fieldtype": "Date",
+      "label": "Start Date"
+    },
+    {
+      "fieldname": "expected_end_date",
+      "fieldtype": "Date",
+      "label": "Expected End Date"
+    },
+    {
+      "fieldname": "fixed_fee_amount",
+      "fieldtype": "Currency",
+      "label": "Fixed Fee Amount",
+      "options": "currency",
+      "depends_on": "eval:doc.billing_mode=='FIXED_FEE' || doc.billing_mode=='MILESTONE'"
+    },
+    {
+      "fieldname": "hourly_rate",
+      "fieldtype": "Currency",
+      "label": "Hourly Rate",
+      "options": "currency",
+      "depends_on": "eval:doc.billing_mode=='TIME_AND_MATERIALS'"
+    },
+    {
+      "fieldname": "target_margin_pct",
+      "fieldtype": "Float",
+      "label": "Target Margin %",
+      "description": "Target gross margin as a percentage (e.g. 30 = 30%)"
+    },
+    {
+      "fieldname": "section_break_description",
+      "fieldtype": "Section Break",
+      "label": "Description"
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Text Editor",
+      "label": "Description"
+    }
+  ],
+  "icon": "fa fa-sitemap",
+  "index_web_pages_for_search": 0,
+  "is_submittable": 0,
+  "links": [],
+  "modified": "2026-05-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Rapid Circuitry Core",
+  "name": "Project Plus",
+  "naming_rule": "By \"Naming Series\" field",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Projects User",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "Employee"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

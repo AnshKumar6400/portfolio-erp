@@ -1,0 +1,3 @@
+# PWA icon stubs. Replace with real Caropet brand icons sized:
+# 72, 96, 128, 144, 152, 192, 384, 512 (PNG, transparent background).
+# Generate from /public/branding/logo.png using `pwa-asset-generator` or pwa-builder.com.

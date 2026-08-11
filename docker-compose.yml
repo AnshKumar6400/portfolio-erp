@@ -1,0 +1,51 @@
+services:
+  erp-web:
+    image: rapidcircuitry/erp-web:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: erp-web
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./config:/app/config
+      - ./uploads:/app/uploads
+    environment:
+      UPLOADS_DIR: /app/uploads
+      NODE_ENV: production
+      PORT: 3001
+      NEXT_PUBLIC_APP_URL: ${APP_URL:-http://192.168.0.193:3001}
+      AUTH_URL: ${APP_URL:-http://192.168.0.193:3001}
+      AUTH_TRUST_HOST: "true"
+      DATABASE_URL: ${DATABASE_URL}
+      AUTH_SECRET: ${AUTH_SECRET}
+      EMAIL_SERVER_HOST: ${EMAIL_SERVER_HOST}
+      EMAIL_SERVER_PORT: ${EMAIL_SERVER_PORT}
+      EMAIL_SERVER_USER: ${EMAIL_SERVER_USER}
+      EMAIL_SERVER_PASSWORD: ${EMAIL_SERVER_PASSWORD}
+      EMAIL_FROM: ${EMAIL_FROM}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
+      VAPID_SUBJECT: ${VAPID_SUBJECT}
+      FRAPPE_BASE_URL: ${FRAPPE_BASE_URL}
+      FRAPPE_API_KEY: ${FRAPPE_API_KEY}
+      FRAPPE_API_SECRET: ${FRAPPE_API_SECRET}
+      FRAPPE_WEBHOOK_SECRET: ${FRAPPE_WEBHOOK_SECRET}
+      COMPANY_CONFIG_SOURCE: file
+      COMPANY_CONFIG_PATH: /app/config/company.json
+      NIC_IRP_SANDBOX: "true"
+      NIC_IRP_USER_ID: ""
+      NIC_IRP_PASSWORD: ""
+      NIC_IRP_GSTIN: ""
+      NIC_IRP_APP_KEY: ""
+      SMS_API_KEY: ${SMS_API_KEY}
+      SMS_SENDER_ID: "RPDCRC"
+      HF_TOKEN: ${HF_TOKEN}
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET}
+      NEXT_PUBLIC_RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}

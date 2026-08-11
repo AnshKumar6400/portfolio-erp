@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Typecheck · Tests · Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm --filter web test
+
+      - name: Migration drift check
+        run: node scripts/check-migration-drift.mjs
+        env:
+          # drizzle-kit generate doesn't hit the DB, but drizzle.config.ts
+          # imports it — provide a dummy so the config module loads cleanly.
+          DATABASE_URL: postgres://ci:ci@localhost:5432/ci_dummy
+
+      - name: Lint (advisory)
+        run: pnpm lint
+        continue-on-error: true

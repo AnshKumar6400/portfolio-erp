@@ -1,0 +1,153 @@
+/**
+ * Rapid Circuitry — Global CSS with Tailwind v4 @theme block.
+ * Import once at app root: import '@rapidcircuitry/ui/globals.css'
+ *
+ * Brand source: config/company.json → branding.primaryColor = #10B981
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand palette ── */
+  --color-brand-primary: #10b981;
+  --color-brand-primary-light: #e8304a;
+  --color-brand-primary-dark: #a00c24;
+  --color-brand-primary-foreground: #ffffff;
+
+  --color-brand-secondary: #1a1a1a;
+  --color-brand-accent: #d4a017;
+  --color-brand-accent-foreground: #1a1a1a;
+
+  /* ── Semantic surface tokens ── */
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0a0a0a;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0a0a0a;
+
+  --color-primary: #10b981;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #f5f5f5;
+  --color-secondary-foreground: #1a1a1a;
+
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #737373;
+
+  --color-accent: #f5f5f5;
+  --color-accent-foreground: #1a1a1a;
+
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+
+  --color-success: #16a34a;
+  --color-success-foreground: #ffffff;
+
+  --color-warning: #d97706;
+  --color-warning-foreground: #ffffff;
+
+  --color-info: #2563eb;
+  --color-info-foreground: #ffffff;
+
+  --color-border: #e5e5e5;
+  --color-input: #e5e5e5;
+  --color-ring: #10b981;
+
+  /* ── Sidebar ── */
+  --color-sidebar: #1a1a1a;
+  --color-sidebar-foreground: #f5f5f5;
+  --color-sidebar-primary: #10b981;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #2a2a2a;
+  --color-sidebar-accent-foreground: #f5f5f5;
+  --color-sidebar-border: #2a2a2a;
+  --color-sidebar-ring: #10b981;
+
+  /* ── Typography ── */
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── Radius ── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* ── Dark theme (class-based) ── */
+.dark {
+  --color-background: #0a0a0a;
+  --color-foreground: #fafafa;
+
+  --color-card: #141414;
+  --color-card-foreground: #fafafa;
+
+  --color-popover: #141414;
+  --color-popover-foreground: #fafafa;
+
+  --color-primary: #e8304a;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #262626;
+  --color-secondary-foreground: #fafafa;
+
+  --color-muted: #262626;
+  --color-muted-foreground: #a3a3a3;
+
+  --color-accent: #262626;
+  --color-accent-foreground: #fafafa;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #262626;
+  --color-input: #262626;
+  --color-ring: #e8304a;
+
+  --color-sidebar: #0f0f0f;
+  --color-sidebar-foreground: #fafafa;
+  --color-sidebar-primary: #e8304a;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #1a1a1a;
+  --color-sidebar-accent-foreground: #fafafa;
+  --color-sidebar-border: #1a1a1a;
+  --color-sidebar-ring: #e8304a;
+}
+
+/* ── Base resets ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus visible ring — WCAG 2.2 AA ── */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* ── Print: hide interactive chrome ── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

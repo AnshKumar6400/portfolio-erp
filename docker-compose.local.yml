@@ -1,0 +1,31 @@
+# Local development overlay — adds the postgres container.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: erp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: erp
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: erp_local_dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./apps/web/src/db/migrations:/docker-entrypoint-initdb.d/migrations:ro
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/00_init.sh:ro
+      - ./docker/seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp -d erp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  erp-web:
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

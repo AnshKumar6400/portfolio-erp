@@ -1,0 +1,91 @@
+{
+  "actions": [],
+  "autoname": "autoincrement",
+  "creation": "2026-05-09 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "ref_des",
+    "mpn",
+    "manufacturer",
+    "qty",
+    "unit_cost",
+    "column_break_1",
+    "supplier_link",
+    "lifecycle_status",
+    "alternates_json"
+  ],
+  "fields": [
+    {
+      "fieldname": "ref_des",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Reference Designator",
+      "reqd": 1,
+      "description": "e.g. U1, R12, C4"
+    },
+    {
+      "fieldname": "mpn",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "MPN",
+      "description": "Manufacturer Part Number"
+    },
+    {
+      "fieldname": "manufacturer",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Manufacturer"
+    },
+    {
+      "fieldname": "qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Qty",
+      "reqd": 1,
+      "default": "1"
+    },
+    {
+      "fieldname": "unit_cost",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Unit Cost (INR)"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "supplier_link",
+      "fieldtype": "Link",
+      "label": "Preferred Supplier",
+      "options": "Supplier"
+    },
+    {
+      "fieldname": "lifecycle_status",
+      "fieldtype": "Select",
+      "label": "Lifecycle Status",
+      "options": "\nACTIVE\nNRND\nOBSOLETE\nUNKNOWN",
+      "default": "ACTIVE"
+    },
+    {
+      "fieldname": "alternates_json",
+      "fieldtype": "Long Text",
+      "label": "Alternates (JSON)",
+      "description": "JSON array of alternate MPN objects: [{\"mpn\": \"...\", \"manufacturer\": \"...\", \"notes\": \"...\"}]"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "istable": 1,
+  "is_submittable": 0,
+  "links": [],
+  "modified": "2026-05-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Rapid Circuitry Core",
+  "name": "BOM Line",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

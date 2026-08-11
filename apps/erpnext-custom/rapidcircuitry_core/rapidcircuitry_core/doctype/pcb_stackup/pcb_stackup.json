@@ -1,0 +1,124 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "naming_series:",
+  "creation": "2026-05-09 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "project_plus",
+    "layers",
+    "finish",
+    "copper_weight_oz",
+    "board_thickness_mm",
+    "column_break_1",
+    "panel_size",
+    "section_break_notes",
+    "panelisation_notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "STK-.####",
+      "reqd": 1,
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "project_plus",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Project",
+      "options": "Project Plus",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "layers",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Layer Count",
+      "reqd": 1,
+      "description": "e.g. 2, 4, 6, 8"
+    },
+    {
+      "fieldname": "finish",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Surface Finish",
+      "options": "\nHASL\nENIG\nOSP\nImmersion-Silver\nImmersion-Tin",
+      "reqd": 1
+    },
+    {
+      "fieldname": "copper_weight_oz",
+      "fieldtype": "Float",
+      "label": "Copper Weight (oz)",
+      "description": "Outer copper weight in oz. e.g. 1.0, 2.0"
+    },
+    {
+      "fieldname": "board_thickness_mm",
+      "fieldtype": "Float",
+      "label": "Board Thickness (mm)",
+      "description": "e.g. 1.6, 2.0"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "panel_size",
+      "fieldtype": "Data",
+      "label": "Panel Size",
+      "description": "e.g. 250x200mm"
+    },
+    {
+      "fieldname": "section_break_notes",
+      "fieldtype": "Section Break",
+      "label": "Panelisation Notes"
+    },
+    {
+      "fieldname": "panelisation_notes",
+      "fieldtype": "Text",
+      "label": "Panelisation Notes"
+    }
+  ],
+  "icon": "fa fa-microchip",
+  "index_web_pages_for_search": 0,
+  "is_submittable": 0,
+  "links": [],
+  "modified": "2026-05-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Rapid Circuitry Core",
+  "name": "PCB Stackup",
+  "naming_rule": "By \"Naming Series\" field",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Projects User",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

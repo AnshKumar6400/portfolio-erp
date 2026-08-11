@@ -1,0 +1,4 @@
+# Patches are executed in order on bench migrate.
+# Format: rapidcircuitry_core.patches.<module>.<function>
+# Example:
+# rapidcircuitry_core.patches.v0_1.some_patch.execute
